@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Media App</title>
+    <link rel="stylesheet" href="{% static 'media_app/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><a href="{% url 'product_list' %}">Product Catalog</a></h1>
+        </header>
+        <main>
+            {% block content %}
+            {% endblock %}
+        </main>
+        <footer>
+            <p>&copy; 2023 Media App</p>
+        </footer>
+    </div>
+</body>
+</html>

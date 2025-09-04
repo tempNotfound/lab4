@@ -1,0 +1,34 @@
+{% extends 'media_app/base.html' %}
+
+{% block content %}
+    <div class="product-detail">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+        {% endif %}
+        <h1>{{ product.name }}</h1>
+        <p class="price">${{ product.price }}</p>
+        <p class="description">{{ product.description }}</p>
+        <p class="category">Category: {{ product.category.name }}</p>
+        <p class="stock">In stock: {{ product.stock }}</p>
+        <p class="created">Added on: {{ product.created_at|date:"F d, Y" }}</p>
+        <p class="updated">Last updated: {{ product.updated_at|date:"F d, Y" }}</p>
+    </div>
+
+    <div class="reviews">
+        <h2>Reviews</h2>
+        {% if avg_rating %}
+            <p class="avg-rating">Average Rating: {{ avg_rating|floatformat:1 }}/5</p>
+        {% endif %}
+
+        {% for review in reviews %}
+            <div class="review">
+                <h3>{{ review.author }}</h3>
+                <p class="rating">Rating: {{ review.rating }}/5</p>
+                <p class="content">{{ review.content }}</p>
+                <p class="date">{{ review.created_at|date:"F d, Y" }}</p>
+            </div>
+        {% empty %}
+            <p>No reviews yet.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
